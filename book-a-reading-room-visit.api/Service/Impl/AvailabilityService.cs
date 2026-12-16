@@ -13,8 +13,8 @@ namespace book_a_reading_room_visit.api.Service
     {
         private readonly BookingContext _context;
         private readonly IWorkingDayService _workingDayService;
-        private readonly SeatTypes[] StandardOrderSeats = new SeatTypes[] { SeatTypes.StdRRSeat, SeatTypes.StdRRSeatWithCamera, SeatTypes.MandLRR, SeatTypes.MandLRRWithCamera };
-        private readonly SeatTypes[] BulkOrderSeats = new SeatTypes[] { SeatTypes.BulkOrderSeat, SeatTypes.BulkOrderSeatWithCamera };
+        private readonly List<SeatTypes> StandardOrderSeats = new() { SeatTypes.StdRRSeat, SeatTypes.StdRRSeatWithCamera, SeatTypes.MandLRR, SeatTypes.MandLRRWithCamera };
+        private readonly List<SeatTypes> BulkOrderSeats = new() { SeatTypes.BulkOrderSeat, SeatTypes.BulkOrderSeatWithCamera };
 
         public AvailabilityService(BookingContext context, IWorkingDayService workingDayService)
         {
