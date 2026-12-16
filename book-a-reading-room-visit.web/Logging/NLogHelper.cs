@@ -8,15 +8,19 @@ namespace book_a_reading_room_visit.web.Logging
     {
         public static Logger ConfigureLogger()
         {
-            LogFactory logFactory = NLog.Web.NLogBuilder.ConfigureNLog("nLog.config");
+            var logFactory = NLog.LogManager.Setup().LoadConfigurationFromFile("nLog.config").LogFactory;
 
             SetNLogSlackTarget();
             SetNLogSqlTarget();
-            LogManager.ConfigurationReloaded += (sender, e) =>
+
+            LogManager.ConfigurationChanged += (sender, e) =>
             {
-                //Re apply if config reloaded
-                SetNLogSlackTarget();
-                SetNLogSqlTarget();
+                // Re-apply if the config was reloaded
+                if (e.ActivatedConfiguration != null)
+                {
+                    SetNLogSlackTarget();
+                    SetNLogSqlTarget();
+                }
             };
             return logFactory.GetCurrentClassLogger();
         }
